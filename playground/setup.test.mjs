@@ -19,12 +19,13 @@ test("gestures respect activity until the visitor switches explicitly", () => {
 test("restoring a setup restarts a timed feeling and drops transient actions", () => {
   const saved = JSON.stringify({
     ...defaults, feeling: "warm", hold: 2, framing: "face", activity: "speaking",
-    colours: { tint: "#abcdef" }, voice: 0.7, gesture: "tilt",
+    colours: { tint: "#abcdef" }, gaze: "target", targetLeft: true, voice: 0.7, gesture: "tilt",
   });
   const before = Date.now();
   const { setup, visi } = restore(JSON.parse(saved));
   assert.equal(setup.framing, "face");
   assert.equal(setup.colours.tint, "#abcdef");
+  assert.equal(setup.targetLeft, true);
   assert.equal(visi.state.activity, "speaking");
   assert.ok(visi.state.feeling.until >= before + 2000);
   assert.ok(visi.state.feeling.until <= Date.now() + 2000);
