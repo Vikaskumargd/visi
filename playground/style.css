@@ -75,9 +75,15 @@ i, [aria-pressed=true]:is(.figures button, .strip button)::after {
 .toolbar button[aria-pressed=true], .tabs button[aria-pressed=true] { background: var(--peach); border-color: var(--orange) }
 .status, aside button, select, .strip button, .slider output { text-transform: capitalize }
 .canvas { position: absolute; inset: 0 0 5%; display: grid; place-items: center; grid-template: 100% / 100% }
-.toolbar, .caption { z-index: 1; width: fit-content; max-width: 100%; background: var(--paper) }
-.toolbar { width: 100%; background: linear-gradient(var(--paper) 75%, transparent) }
-.caption { grid-row: 3; width: 100% }
+.toolbar, .caption { z-index: 1; background: var(--paper) }
+.toolbar { background: linear-gradient(var(--paper) 75%, transparent) }
+.caption { grid-row: 3 }
+@media (min-width: 1000px) and (min-height: 700px) {
+  #root { grid-template-rows: clamp(66px,8.1vh,80px) minmax(0,1fr) }
+  .toolbar { padding: clamp(18px,2.35vh,24px) 16px }
+  .toolbar h2 { margin-bottom: 12px }
+  .status { font-size: clamp(14px,1.06vw,16px); word-spacing: 4px }
+}
 .target { position: absolute; background: white; top: 26%; transform: translateX(-50%); border-color: var(--line) }
 .caption { padding: 16px 18px; font-size: 11px }
 .feelings { position: relative; border-top: 1px solid var(--line); padding: 14px 0; display: flex; flex-direction: column; min-width: 0 }
