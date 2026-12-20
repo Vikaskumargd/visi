@@ -1,6 +1,6 @@
-import { defineConfig } from "vite";
+import { defineConfig } from 'vite'
 
 export default defineConfig({
-  resolve: { dedupe: ["react", "react-dom"] },
-  server: { fs: { allow: [".."] } },
-});
+  resolve: { dedupe: ['react', 'react-dom'] },
+  server: { fs: { allow: ['..'] } },
+})

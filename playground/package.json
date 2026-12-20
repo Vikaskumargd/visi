@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "dev": "vite --base ./",
     "typecheck": "tsc --noEmit",
     "test": "node --test setup.test.mjs",
@@ -18,8 +22,13 @@
     "zod": "^4.1.0"
   },
   "devDependencies": {
+    "@tanstack/oxfmt-config": "^0.1.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "oxfmt": "^0.79.0",
+    "oxlint": "~1.94.0",
+    "oxlint-plugin-react-doctor": "^0.9.23",
+    "oxlint-tsgolint": "^7.0.2007",
     "typescript": "^5",
     "vite": "^7"
   }
