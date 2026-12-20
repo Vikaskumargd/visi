@@ -1,0 +1,165 @@
+* { box-sizing: border-box }
+:root {
+  --paper: #fdfaf1;
+  --line: #e5dfd2;
+  --ink: #24231f;
+  --muted: #70695f;
+  --orange: #f0551a;
+  --peach: #ffe5d7;
+  font: 500 14px "DM Sans Variable", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  accent-color: #dc480d;
+  scrollbar-color: #cbc2af transparent;
+  scrollbar-width: thin;
+  font-variant-numeric: tabular-nums;
+}
+::selection { background: var(--peach) }
+body, h1, h2 { margin: 0 }
+#root { display: grid; grid-template-rows: 66px minmax(0, 1fr); height: 100dvh }
+button, a, input, select { color: inherit; font: inherit; cursor: pointer; caret-color: var(--orange) }
+button, a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  text-decoration: none;
+  transition: background-color 140ms, border-color 140ms;
+}
+button:hover, a:hover { background: #efeadd }
+button:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 3px solid #b44011; outline-offset: -3px }
+svg { height: 16px; width: 16px; flex: none; stroke-width: 1.8 }
+header, .row, .toolbar, h2, .caption, label, .slider span { display: flex; align-items: center; justify-content: space-between }
+header { padding: 0 16px; gap: 4px; border-bottom: 1px solid var(--line) }
+h1 { font: 400 39px/1 Magra, sans-serif; margin-right: auto; letter-spacing: -.04em }
+h1 b { font-family: "DM Sans Variable", sans-serif; font-weight: 900 }
+button.primary, .switch button[aria-pressed=true] { background: var(--ink); color: white }
+button.primary:hover { background: #484339 }
+header .primary { margin-left: 14px; gap: 4px; padding-inline: 15px }
+main {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(308px,24vw,390px);
+  grid-template-rows: minmax(0,1fr) clamp(152px,23.6vh,225px);
+}
+h2, small, .caption, .slider span {
+  font: 500 12px/1.4 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+small, .caption, p { color: var(--muted) }
+h2 { margin-bottom: 12px }
+.stage { display: grid; grid-template-rows: auto minmax(0,1fr) auto; position: relative }
+.toolbar { padding: 18px; gap: 8px; align-items: start }
+.toolbar > div { margin-right: auto }
+.toolbar h2 { justify-content: start; gap: 10px; margin-bottom: 7px }
+i, [aria-pressed=true]:is(.figures button, .strip button)::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--orange);
+  border-radius: 50%;
+  box-shadow: 0 1px 6px #f0551a70;
+}
+.toolbar button, select, dialog input, .advanced button, .arrow {
+  border: 1px solid var(--line);
+  background: #fffefa;
+  box-shadow: 0 2px 3px #49311706;
+}
+.toolbar button:hover, .advanced button:hover, .arrow:hover { border-color: #b9ad9b }
+.toolbar button[aria-pressed=true], .tabs button[aria-pressed=true] { background: var(--peach); border-color: var(--orange) }
+.status, aside button, select, .strip button, .slider output { text-transform: capitalize }
+.canvas { position: absolute; inset: 0 0 5%; display: grid; place-items: center; grid-template: 100% / 100% }
+.toolbar, .caption { z-index: 1; width: fit-content; max-width: 100%; background: var(--paper) }
+.toolbar { width: 100%; background: linear-gradient(var(--paper) 75%, transparent) }
+.caption { grid-row: 3; width: 100% }
+.target { position: absolute; background: white; top: 26%; transform: translateX(-50%); border-color: var(--line) }
+.caption { padding: 16px 18px; font-size: 11px }
+.feelings { position: relative; border-top: 1px solid var(--line); padding: 14px 0; display: flex; flex-direction: column; min-width: 0 }
+.feelings h2 { margin: 0 18px 10px }
+.strip { display: flex; padding: 1px 36px 1px 15px; gap: 9px; overflow-x: auto; flex: 1; scrollbar-width: none; scroll-behavior: smooth }
+.strip button, .figures button { position: relative; padding: 0; flex-direction: column }
+.strip button { flex: 0 0 max(97px, calc((100% - 54px)/7)); border-color: var(--line); padding: 4px 0 8px; gap: 3px; min-height: 0 }
+.portrait {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 280/660;
+  background: url("../.github/readme/feelings.webp") no-repeat;
+  background-size: 628.571% auto;
+  mix-blend-mode: multiply;
+}
+.arrow { position: absolute; right: 10px; top: 50%; width: 36px; border-radius: 50%; box-shadow: 0 3px 12px #35220117 }
+.arrow.back { left: 4px; right: auto }
+aside { grid-area: 1/2/3/3; border-left: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin }
+aside section { padding: clamp(12px,2vh,22px) 16px; border-bottom: 1px solid var(--line) }
+.figures { display: grid; grid-template-columns: repeat(4,1fr); gap: 9px 7px }
+.figures button { font-size: 12px; gap: 4px; border: 0 }
+.figures img { width: 100%; height: clamp(54px,8.8vh,92px); object-fit: contain; border: 1px solid var(--line); border-radius: 9px }
+.figures button[aria-pressed=true] img, .strip button[aria-pressed=true] { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange) }
+:is(.figures,.strip) button[aria-pressed=true]::after { position: absolute; right: 6px; top: 6px }
+.activity { width: 100%; justify-content: start; gap: 11px; min-height: 39px }
+.activity::after { content: ""; margin-left: auto; width: 13px; height: 13px; border: 1px solid #bbb5a7; border-radius: 50% }
+.activity[aria-pressed=true] { background: var(--peach) }
+.activity[aria-pressed=true]::after { background: var(--orange); border-color: var(--orange); box-shadow: inset 0 0 0 3px var(--peach) }
+.switch { display: flex; border-radius: 16px; padding: 4px; background: #eeeade }
+.switch button { flex: 1; border-radius: 13px; min-height: 31px }
+.slider { display: block }
+output { background: #efece2; padding: 3px 8px; border-radius: 6px }
+input[type=range] { width: 100%; margin: 12px 0 0; height: 24px }
+input[type=checkbox] { width: 18px; height: 18px }
+input[type=color] { padding: 0; border: none; background: none }
+select, dialog input { min-height: 38px; padding: 7px 10px; border-radius: 9px }
+.advanced { display: grid; gap: 16px }
+.advanced button { text-transform: none }
+.advanced .primary { background: var(--ink) }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px }
+p { line-height: 1.55; margin: 0 }
+hr { width: 100%; border: 0; border-top: 1px solid var(--line) }
+dialog { width: min(420px,92vw); background: var(--paper); color: inherit; border: 1px solid var(--line); border-radius: 18px; padding: 20px }
+dialog::backdrop { background: #29211355 }
+dialog[open], form { display: grid; gap: 12px }
+dialog strong { font-size: 22px }
+dialog h2 { margin: 12px 0 0 }
+dialog button { justify-content: start; overflow-wrap: anywhere }
+dialog input { min-width: 0; cursor: text }
+@media (max-width: 760px) {
+  #root { grid-template-rows: 56px minmax(0,1fr) }
+  header { padding: 0 9px; gap: 0; font-size: 12px }
+  h1 { font-size: clamp(17px,5.5vw,28px) }
+  header span, .toolbar button span { display: none }
+  header button, a, header .primary { padding: 6px; margin: 0 }
+  main { grid-template-columns: 100%; grid-template-rows: 42% 130px minmax(0,1fr) }
+  aside { grid-area: 3/1; border: none; border-top: 1px solid var(--line) }
+  .caption { display: none }
+  .canvas { top: 12%; bottom: 0 }
+  .toolbar { padding: 9px; gap: 4px; font-size: 12px; align-items: center }
+  .toolbar h2 { font-size: 10px; margin-bottom: 3px }
+  .toolbar button { padding: 6px 8px }
+  .feelings { padding: 7px 0 }
+  .feelings h2 { margin: 0 12px 4px; font-size: 11px }
+  .strip { padding-left: 10px; gap: 6px }
+  .strip button { flex-basis: 81px; font-size: 12px; padding-bottom: 4px }
+  .arrow { right: 4px }
+  .figures { grid-template-columns: repeat(7, minmax(58px,1fr)); overflow-x: auto }
+  .figures img { height: 56px }
+  .activity { min-height: 44px }
+  .target { font-size: 12px; padding: 4px }
+}
+@media (max-height: 550px) {
+  main { grid-template-columns: minmax(0,1fr) 44%; grid-template-rows: minmax(0,1fr) 92px }
+  aside { grid-area: 1/2/3/3; border-left: 1px solid var(--line) }
+  .caption, .toolbar h2, .feelings h2, .toolbar button span { display: none }
+  .canvas { top: 32px; bottom: 0 }
+  .toolbar { padding: 4px; font-size: 12px; flex-wrap: wrap }
+  .feelings { padding: 4px 0 }
+  .strip button { font-size: 12px; flex-basis: 78px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip { scroll-behavior: auto }
+  button, a { transition: none }
+}

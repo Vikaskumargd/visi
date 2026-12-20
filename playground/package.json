@@ -1,0 +1,26 @@
+{
+  "name": "visi-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --base ./",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test setup.test.mjs",
+    "build": "npm run typecheck && vite build --base ./"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/magra": "^5.3.1",
+    "lucide-react": "^0.544.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "visi-react": "file:..",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5",
+    "vite": "^7"
+  }
+}
